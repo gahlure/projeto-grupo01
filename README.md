@@ -49,14 +49,17 @@ projeto-grupo01/
 │   ├── 00_limpeza_trabalho_anterior.ipynb   # ponto de partida (trabalho de limpeza)
 │   ├── 01_extracao_integracao.ipynb
 │   ├── 02_etl_sql.ipynb
-│   └── 03_eda_visualizacao.ipynb            # (CP3)
+│   └── 03_eda_visualizacao.ipynb            # perguntas, hipóteses, EDA, gráficos e painel final
 ├── sql/
 │   ├── schema.sql     # criação das tabelas (nomes, tipos e chaves)
 │   └── consultas.sql  # consultas comentadas
-├── figuras/
+├── figuras/           # gráficos em PNG gerados pelo notebook 03 (painel_final.png = painel da história)
 └── docs/
     ├── dicionario_dados.md
-    └── diagrama_fluxo.png
+    ├── diagrama_fluxo.png
+    ├── resumo_executivo.pdf   # 1 página para a Secretaria de Saúde
+    ├── pitch_slides.pdf       # 10 slides do pitch
+    └── gerar_documentos.py    # gera os dois PDFs a partir das figuras
 ```
 
 ## Como rodar
@@ -64,7 +67,7 @@ projeto-grupo01/
 **No Google Colab (recomendado):**
 1. Copie a pasta do repositório para o Google Drive em `MyDrive/projeto-grupo01`.
 2. Abra `notebooks/01_extracao_integracao.ipynb` no Colab e rode tudo (*Ambiente de execução → Reiniciar e executar tudo*). Autorize o acesso ao Drive quando pedir.
-3. Depois rode `notebooks/02_etl_sql.ipynb` do mesmo jeito.
+3. Depois rode `notebooks/02_etl_sql.ipynb` e `notebooks/03_eda_visualizacao.ipynb` do mesmo jeito, nessa ordem.
 
 No Colab, cada notebook roda numa máquina separada. Por isso os notebooks gravam e leem tudo da pasta do Drive.
 
@@ -72,11 +75,28 @@ No Colab, cada notebook roda numa máquina separada. Por isso os notebooks grava
 ```bash
 pip install -r requirements.txt
 cd notebooks
-jupyter notebook   # rodar 01 e depois 02
+jupyter notebook   # rodar 01, depois 02, depois 03
+cd ..
+python docs/gerar_documentos.py   # gera docs/resumo_executivo.pdf e docs/pitch_slides.pdf
 ```
 
 Na primeira execução o notebook 01 baixa os dados das APIs e guarda as respostas em `dados/brutos/`. Nas seguintes, ele usa essas cópias e não depende das APIs.
 
+## História e principais achados
+
+**Público:** Secretaria Municipal de Saúde de Anápolis (Vigilância em Saúde e Controle de Endemias), que precisa decidir quando concentrar o combate ao mosquito e a preparação da rede de atendimento.
+
+**Big Idea:** a chuva de outubro a dezembro anuncia, com cerca de 2 meses de antecedência, a subida de casos que chega ao pico entre março e maio. O combate ao mosquito precisa acontecer antes da epidemia, não durante.
+
+* 75% dos casos de 2023–2025 nos 16 municípios ocorreram entre janeiro e maio.
+* A chuva acumulada se relaciona com os casos cerca de 8 semanas depois (r = 0,51 em Anápolis).
+* Temperatura da semana e cobertura de esgoto não explicaram quando nem onde a dengue foi maior.
+
+Detalhes, hipóteses e limitações: [`notebooks/03_eda_visualizacao.ipynb`](notebooks/03_eda_visualizacao.ipynb) · [`docs/resumo_executivo.pdf`](docs/resumo_executivo.pdf).
+
 ## Pitch
+
+Slides: [`docs/pitch_slides.pdf`](docs/pitch_slides.pdf)
+
 
 Link do vídeo: *(a preencher na entrega final)*
